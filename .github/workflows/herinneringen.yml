@@ -1,0 +1,16 @@
+name: Herinneringen versturen
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # elke 15 minuten (GitHub kan soms een paar minuten later zijn)
+  workflow_dispatch: {}
+
+jobs:
+  herinneringen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Roep de app aan
+        run: |
+          curl --fail-with-body -sS \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/herinneringen"
